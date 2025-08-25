@@ -1,4 +1,5 @@
 import os
+from config import MAX_CHARS
 
 def get_file_content(working_directory, file_path):
     abs_working_directory = os.path.abspath(working_directory)
@@ -10,9 +11,9 @@ def get_file_content(working_directory, file_path):
     try:
         contents = ""
         with open(path, "r") as f:
-            contents = f.read(10000)
-        if os.path.getsize(path) > 10000:
-            contents += f"[...File \"{file_path}\" truncated at 10000 characters]"
+            contents = f.read(MAX_CHARS)
+        if os.path.getsize(path) > MAX_CHARS:
+            contents += f"[...File \"{file_path}\" truncated at {MAX_CHARS} characters]"
         return contents
     except Exception as e:
         return f"Error reading file: {e}"
